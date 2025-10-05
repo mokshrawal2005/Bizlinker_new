@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Categories from "@/components/Categories";
+import ProductShowcase from "@/components/ProductShowcase";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import CTA from "@/components/CTA";
@@ -11,6 +13,8 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
+        <Categories />
+        <ProductShowcase />
         <div id="features">
           <Features />
         </div>

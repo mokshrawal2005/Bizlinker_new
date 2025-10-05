@@ -11,13 +11,14 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <a href="/" className="flex items-center gap-2 group">
-              <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center">
-                <span className="text-white font-bold text-xl">B</span>
+            <a href="/" className="flex items-center gap-3 group">
+              <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center shadow-card">
+                <span className="text-white font-bold text-2xl">B</span>
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                BizLinker
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-primary leading-none">BizLinker</span>
+                <span className="text-[10px] text-muted-foreground leading-none">B2B Marketplace</span>
+              </div>
             </a>
           </div>
 

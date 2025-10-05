@@ -1,83 +1,73 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Search } from "lucide-react";
+import { Search, Camera } from "lucide-react";
 import heroImage from "@/assets/hero-business.jpg";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-gradient-hero">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
           alt="Business professionals collaborating" 
-          className="w-full h-full object-cover opacity-10"
+          className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/60 via-primary/70 to-primary/80" />
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center animate-fade-in">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-8 animate-slide-up">
-            <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-            <span className="text-sm font-medium text-primary">Trusted by 10,000+ Businesses</span>
-          </div>
-
+      <div className="container relative z-10 px-4 sm:px-6 lg:px-8 py-20">
+        <div className="max-w-5xl mx-auto animate-fade-in">
           {/* Main Heading */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">
-              Connecting Businesses
-            </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight text-white text-center">
+            The Leading B2B eCommerce Platform
             <br />
-            <span className="text-foreground">Together</span>
+            <span className="text-white/90">for Global Trade</span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl sm:text-2xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed">
-            The modern B2B platform for suppliers, manufacturers, wholesalers, and retailers to trade efficiently and grow together.
+          <p className="text-lg sm:text-xl text-white/90 mb-10 text-center max-w-3xl mx-auto">
+            Connect with verified suppliers, manufacturers, and wholesalers worldwide
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-scale-in">
-            <Button 
-              size="lg" 
-              className="bg-gradient-primary hover:opacity-90 transition-all text-lg px-8 py-6 shadow-elevated group"
-            >
-              Get Started Free
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="text-lg px-8 py-6 border-2 hover:bg-primary/5"
-            >
-              <Search className="mr-2 h-5 w-5" />
-              Explore Platform
-            </Button>
+          {/* Search Bar */}
+          <div className="max-w-4xl mx-auto mb-8">
+            <div className="flex gap-2 bg-white rounded-full shadow-elevated p-2">
+              <div className="flex-1 flex items-center">
+                <input 
+                  type="text" 
+                  placeholder="Search products, categories, suppliers..."
+                  className="flex-1 px-6 py-4 text-lg bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground"
+                />
+              </div>
+              <button className="p-3 hover:bg-muted rounded-full transition-colors">
+                <Camera className="w-6 h-6 text-muted-foreground" />
+              </button>
+              <Button size="lg" className="rounded-full px-8 py-6 bg-accent hover:bg-accent/90 text-white">
+                <Search className="mr-2 h-5 w-5" />
+                Search
+              </Button>
+            </div>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto pt-8 border-t border-border/50">
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-primary mb-2">10K+</div>
-              <div className="text-sm text-muted-foreground">Active Businesses</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-primary mb-2">50K+</div>
-              <div className="text-sm text-muted-foreground">Products Listed</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl sm:text-4xl font-bold text-primary mb-2">$100M+</div>
-              <div className="text-sm text-muted-foreground">Transactions</div>
-            </div>
+          {/* Frequently Searched */}
+          <div className="flex flex-wrap items-center justify-center gap-3 text-white/90">
+            <span className="text-sm font-medium">Frequently searched:</span>
+            <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm transition-colors backdrop-blur-sm">
+              Electronics
+            </button>
+            <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm transition-colors backdrop-blur-sm">
+              Industrial Equipment
+            </button>
+            <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm transition-colors backdrop-blur-sm">
+              Textiles
+            </button>
+            <button className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-full text-sm transition-colors backdrop-blur-sm">
+              Packaging
+            </button>
           </div>
         </div>
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
     </section>
   );
 };
