@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Briefcase } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/50">
@@ -13,12 +15,9 @@ const Navbar = () => {
           <div className="flex items-center">
             <a href="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-gradient-primary flex items-center justify-center shadow-card">
-                <span className="text-white font-bold text-2xl">B</span>
+                <Briefcase className="w-6 h-6 text-white" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold text-primary leading-none">BizLinker</span>
-                <span className="text-[10px] text-muted-foreground leading-none">B2B Marketplace</span>
-              </div>
+              <span className="text-xl font-bold text-primary">BizLinker</span>
             </a>
           </div>
 
@@ -40,10 +39,10 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" className="font-medium">
+            <Button variant="ghost" className="font-medium" onClick={() => navigate("/auth")}>
               Sign In
             </Button>
-            <Button className="bg-gradient-primary hover:opacity-90 transition-all shadow-card">
+            <Button className="bg-gradient-primary hover:opacity-90 transition-all shadow-card" onClick={() => navigate("/auth")}>
               Get Started
             </Button>
           </div>
@@ -90,8 +89,8 @@ const Navbar = () => {
                 Contact
               </a>
               <div className="flex flex-col gap-2 px-4 pt-4 border-t border-border/50">
-                <Button variant="ghost" className="w-full">Sign In</Button>
-                <Button className="w-full bg-gradient-primary hover:opacity-90">Get Started</Button>
+                <Button variant="ghost" className="w-full" onClick={() => navigate("/auth")}>Sign In</Button>
+                <Button className="w-full bg-gradient-primary hover:opacity-90" onClick={() => navigate("/auth")}>Get Started</Button>
               </div>
             </div>
           </div>
