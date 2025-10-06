@@ -1,5 +1,14 @@
 import { Card } from "@/components/ui/card";
 import { Star, ArrowRight } from "lucide-react";
+import industrialEquipment from "@/assets/industrial-equipment.jpg";
+import electronicComponents from "@/assets/electronic-components.jpg";
+import safetySupplies from "@/assets/safety-supplies.jpg";
+import fragranceDiffuser from "@/assets/fragrance-diffuser.jpg";
+import concreteMixer from "@/assets/concrete-mixer.jpg";
+import kitchenSink from "@/assets/kitchen-sink.jpg";
+import laptop from "@/assets/laptop.jpg";
+import washingMachine from "@/assets/washing-machine.jpg";
+import powerTools from "@/assets/power-tools.jpg";
 
 const ProductShowcase = () => {
   const sections = [
@@ -7,27 +16,27 @@ const ProductShowcase = () => {
       title: "Top Ranking",
       subtitle: "Hot selling",
       products: [
-        { image: "/placeholder.svg", rating: 4.4, name: "Industrial Equipment" },
-        { image: "/placeholder.svg", rating: 4.6, name: "Electronic Components" },
-        { image: "/placeholder.svg", rating: 4.8, name: "Safety Supplies" },
+        { image: industrialEquipment, rating: 4.4, name: "Industrial Equipment" },
+        { image: electronicComponents, rating: 4.6, name: "Electronic Components" },
+        { image: safetySupplies, rating: 4.8, name: "Safety Supplies" },
       ]
     },
     {
       title: "New Arrivals",
       subtitle: "125,000+ products added today",
       products: [
-        { image: "/placeholder.svg", name: "Fragrance Diffusers" },
-        { image: "/placeholder.svg", name: "Concrete Mixer" },
-        { image: "/placeholder.svg", name: "Kitchen Sink Set" },
+        { image: fragranceDiffuser, name: "Fragrance Diffusers" },
+        { image: concreteMixer, name: "Concrete Mixer" },
+        { image: kitchenSink, name: "Kitchen Sink Set" },
       ]
     },
     {
       title: "Top Deals",
       subtitle: "180-day lowest price",
       products: [
-        { image: "/placeholder.svg", name: "Laptop Computers" },
-        { image: "/placeholder.svg", name: "Washing Machines" },
-        { image: "/placeholder.svg", name: "Power Tools" },
+        { image: laptop, name: "Laptop Computers" },
+        { image: washingMachine, name: "Washing Machines" },
+        { image: powerTools, name: "Power Tools" },
       ]
     }
   ];
