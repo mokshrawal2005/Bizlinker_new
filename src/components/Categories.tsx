@@ -1,4 +1,5 @@
 import { Package, Laptop, Wrench, Shirt, Factory, Briefcase, Home, Lightbulb, Car, Hammer, Box, Baby, Building, Utensils, Pill, Sofa } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const categories = [
   { name: "Consumer Electronics", icon: Laptop },
@@ -20,6 +21,8 @@ const categories = [
 ];
 
 const Categories = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-16 bg-background">
       <div className="container px-4 sm:px-6 lg:px-8">
@@ -53,6 +56,7 @@ const Categories = () => {
             return (
               <button
                 key={category.name}
+                onClick={() => navigate(`/category/${encodeURIComponent(category.name)}`)}
                 className="flex flex-col items-center gap-3 p-4 rounded-full hover:bg-primary/5 transition-all group"
               >
                 <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10 group-hover:scale-110 transition-all">
