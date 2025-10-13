@@ -4,6 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import categoryItem1 from "@/assets/category-item-1.jpg";
+import categoryItem2 from "@/assets/category-item-2.jpg";
+import categoryItem3 from "@/assets/category-item-3.jpg";
+import categoryItem4 from "@/assets/category-item-4.jpg";
+import categoryItem5 from "@/assets/category-item-5.jpg";
+import categoryItem6 from "@/assets/category-item-6.jpg";
 
 const CategoryItems = () => {
   const { categoryName } = useParams();
@@ -11,12 +17,12 @@ const CategoryItems = () => {
 
   // Sample items for demonstration
   const items = [
-    { id: 1, name: "Premium Industrial Grade Equipment", price: "$1,250", rating: 4.8, supplier: "Global Supplies Co.", image: "/placeholder.svg", minOrder: "10 units" },
-    { id: 2, name: "Professional Series Tool Set", price: "$890", rating: 4.6, supplier: "TechPro Manufacturing", image: "/placeholder.svg", minOrder: "5 units" },
-    { id: 3, name: "Advanced Component Package", price: "$2,100", rating: 4.9, supplier: "Elite Industries", image: "/placeholder.svg", minOrder: "20 units" },
-    { id: 4, name: "Standard Quality Product Line", price: "$650", rating: 4.5, supplier: "Reliable Traders", image: "/placeholder.svg", minOrder: "15 units" },
-    { id: 5, name: "Economy Bulk Option", price: "$450", rating: 4.3, supplier: "Value Source Ltd", image: "/placeholder.svg", minOrder: "50 units" },
-    { id: 6, name: "Deluxe Professional Package", price: "$1,800", rating: 4.7, supplier: "Premium Partners", image: "/placeholder.svg", minOrder: "8 units" },
+    { id: 1, name: "Premium Industrial Grade Equipment", price: "$1,250", rating: 4.8, supplier: "Global Supplies Co.", image: categoryItem1, minOrder: "10 units" },
+    { id: 2, name: "Professional Series Tool Set", price: "$890", rating: 4.6, supplier: "TechPro Manufacturing", image: categoryItem2, minOrder: "5 units" },
+    { id: 3, name: "Advanced Component Package", price: "$2,100", rating: 4.9, supplier: "Elite Industries", image: categoryItem3, minOrder: "20 units" },
+    { id: 4, name: "Standard Quality Product Line", price: "$650", rating: 4.5, supplier: "Reliable Traders", image: categoryItem4, minOrder: "15 units" },
+    { id: 5, name: "Economy Bulk Option", price: "$450", rating: 4.3, supplier: "Value Source Ltd", image: categoryItem5, minOrder: "50 units" },
+    { id: 6, name: "Deluxe Professional Package", price: "$1,800", rating: 4.7, supplier: "Premium Partners", image: categoryItem6, minOrder: "8 units" },
   ];
 
   return (
