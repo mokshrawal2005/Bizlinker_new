@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+// Furniture
 import categoryItem1 from "@/assets/category-item-1.jpg";
 import categoryItem2 from "@/assets/category-item-2.jpg";
 import categoryItem3 from "@/assets/category-item-3.jpg";
@@ -11,18 +13,91 @@ import categoryItem4 from "@/assets/category-item-4.jpg";
 import categoryItem5 from "@/assets/category-item-5.jpg";
 import categoryItem6 from "@/assets/category-item-6.jpg";
 
+// Electronics
+import electronics1 from "@/assets/electronics-1.jpg";
+import electronics2 from "@/assets/electronics-2.jpg";
+import electronics3 from "@/assets/electronics-3.jpg";
+
+// Machinery
+import machinery1 from "@/assets/machinery-1.jpg";
+import machinery2 from "@/assets/machinery-2.jpg";
+import machinery3 from "@/assets/machinery-3.jpg";
+
+// Home & Garden
+import homeGarden1 from "@/assets/home-garden-1.jpg";
+import homeGarden2 from "@/assets/home-garden-2.jpg";
+
+// Lighting
+import lighting1 from "@/assets/lighting-1.jpg";
+import lighting2 from "@/assets/lighting-2.jpg";
+
+// Tools
+import tools1 from "@/assets/tools-1.jpg";
+import tools2 from "@/assets/tools-2.jpg";
+
+const categoryData: Record<string, any[]> = {
+  "Furniture": [
+    { id: 1, name: "Modern Office Desk", price: "$1,250", rating: 4.8, supplier: "Global Furniture Co.", image: categoryItem1, minOrder: "10 units" },
+    { id: 2, name: "Ergonomic Office Chair", price: "$890", rating: 4.6, supplier: "Comfort Seating Ltd", image: categoryItem2, minOrder: "5 units" },
+    { id: 3, name: "Contemporary Bookshelf Unit", price: "$2,100", rating: 4.9, supplier: "Elite Furniture", image: categoryItem3, minOrder: "20 units" },
+    { id: 4, name: "Modern Living Room Sofa", price: "$650", rating: 4.5, supplier: "Reliable Home", image: categoryItem4, minOrder: "15 units" },
+    { id: 5, name: "Dining Table Set", price: "$450", rating: 4.3, supplier: "Value Furniture", image: categoryItem5, minOrder: "50 units" },
+    { id: 6, name: "Storage Cabinet System", price: "$1,800", rating: 4.7, supplier: "Premium Storage", image: categoryItem6, minOrder: "8 units" },
+  ],
+  "Consumer Electronics": [
+    { id: 1, name: "Premium Business Laptop", price: "$1,850", rating: 4.9, supplier: "TechSource Global", image: electronics1, minOrder: "10 units" },
+    { id: 2, name: "Enterprise Smartphone", price: "$1,250", rating: 4.7, supplier: "Mobile Tech Corp", image: electronics2, minOrder: "50 units" },
+    { id: 3, name: "Wireless Headphones Pro", price: "$320", rating: 4.8, supplier: "Audio Excellence", image: electronics3, minOrder: "100 units" },
+    { id: 4, name: "Business Tablet", price: "$890", rating: 4.6, supplier: "Global Electronics", image: electronics1, minOrder: "25 units" },
+    { id: 5, name: "Smart Watch", price: "$450", rating: 4.5, supplier: "Wearable Tech Ltd", image: electronics2, minOrder: "200 units" },
+    { id: 6, name: "Portable Power Bank", price: "$85", rating: 4.4, supplier: "Battery Solutions", image: electronics3, minOrder: "500 units" },
+  ],
+  "Industrial Machinery": [
+    { id: 1, name: "CNC Metalworking Machine", price: "$45,000", rating: 4.9, supplier: "Industrial Tech Co.", image: machinery1, minOrder: "1 unit" },
+    { id: 2, name: "Heavy Duty Industrial Pump", price: "$12,500", rating: 4.8, supplier: "Pump Systems Ltd", image: machinery2, minOrder: "5 units" },
+    { id: 3, name: "Automated Conveyor System", price: "$28,000", rating: 4.7, supplier: "Factory Automation", image: machinery3, minOrder: "2 units" },
+    { id: 4, name: "Hydraulic Press Machine", price: "$35,000", rating: 4.6, supplier: "Heavy Equipment", image: machinery1, minOrder: "1 unit" },
+    { id: 5, name: "Industrial Air Compressor", price: "$8,900", rating: 4.5, supplier: "Air Systems Pro", image: machinery2, minOrder: "3 units" },
+    { id: 6, name: "Packaging Machine", price: "$22,000", rating: 4.8, supplier: "Pack Solutions", image: machinery3, minOrder: "2 units" },
+  ],
+  "Home & Garden": [
+    { id: 1, name: "Professional Garden Tool Set", price: "$180", rating: 4.7, supplier: "Garden Pros Ltd", image: homeGarden1, minOrder: "50 units" },
+    { id: 2, name: "Outdoor Patio Furniture Set", price: "$1,250", rating: 4.8, supplier: "Outdoor Living Co.", image: homeGarden2, minOrder: "10 units" },
+    { id: 3, name: "Garden Hose System", price: "$95", rating: 4.6, supplier: "Water Solutions", image: homeGarden1, minOrder: "100 units" },
+    { id: 4, name: "BBQ Grill Professional", price: "$890", rating: 4.9, supplier: "Grill Masters", image: homeGarden2, minOrder: "20 units" },
+    { id: 5, name: "Lawn Mower Electric", price: "$450", rating: 4.5, supplier: "Lawn Care Tech", image: homeGarden1, minOrder: "30 units" },
+    { id: 6, name: "Garden Shed Kit", price: "$2,100", rating: 4.7, supplier: "Storage Structures", image: homeGarden2, minOrder: "5 units" },
+  ],
+  "Lighting": [
+    { id: 1, name: "LED Bulb Pack (100pcs)", price: "$250", rating: 4.8, supplier: "LED Solutions", image: lighting1, minOrder: "10 packs" },
+    { id: 2, name: "Modern Pendant Light", price: "$180", rating: 4.7, supplier: "Lighting Design Co.", image: lighting2, minOrder: "50 units" },
+    { id: 3, name: "Industrial LED Strips", price: "$120", rating: 4.6, supplier: "Strip Lighting Pro", image: lighting1, minOrder: "100 meters" },
+    { id: 4, name: "Smart Home Lighting Kit", price: "$450", rating: 4.9, supplier: "Smart Light Systems", image: lighting2, minOrder: "25 kits" },
+    { id: 5, name: "Outdoor Security Lights", price: "$320", rating: 4.7, supplier: "Security Lighting", image: lighting1, minOrder: "40 units" },
+    { id: 6, name: "Commercial Ceiling Lights", price: "$890", rating: 4.8, supplier: "Commercial Lighting", image: lighting2, minOrder: "20 units" },
+  ],
+  "Tools & Hardware": [
+    { id: 1, name: "Professional Power Drill", price: "$280", rating: 4.9, supplier: "Power Tools Inc.", image: tools1, minOrder: "20 units" },
+    { id: 2, name: "Socket Wrench Set Pro", price: "$450", rating: 4.8, supplier: "Tool Masters", image: tools2, minOrder: "30 sets" },
+    { id: 3, name: "Cordless Impact Driver", price: "$320", rating: 4.7, supplier: "Electric Tools Co.", image: tools1, minOrder: "25 units" },
+    { id: 4, name: "Mechanic's Tool Kit", price: "$890", rating: 4.9, supplier: "Professional Tools", image: tools2, minOrder: "15 kits" },
+    { id: 5, name: "Angle Grinder Heavy Duty", price: "$180", rating: 4.6, supplier: "Industrial Tools", image: tools1, minOrder: "40 units" },
+    { id: 6, name: "Precision Screwdriver Set", price: "$125", rating: 4.5, supplier: "Precision Tools Ltd", image: tools2, minOrder: "100 sets" },
+  ],
+};
+
 const CategoryItems = () => {
   const { categoryName } = useParams();
   const navigate = useNavigate();
 
-  // Sample items for demonstration
-  const items = [
-    { id: 1, name: "Premium Industrial Grade Equipment", price: "$1,250", rating: 4.8, supplier: "Global Supplies Co.", image: categoryItem1, minOrder: "10 units" },
-    { id: 2, name: "Professional Series Tool Set", price: "$890", rating: 4.6, supplier: "TechPro Manufacturing", image: categoryItem2, minOrder: "5 units" },
-    { id: 3, name: "Advanced Component Package", price: "$2,100", rating: 4.9, supplier: "Elite Industries", image: categoryItem3, minOrder: "20 units" },
-    { id: 4, name: "Standard Quality Product Line", price: "$650", rating: 4.5, supplier: "Reliable Traders", image: categoryItem4, minOrder: "15 units" },
-    { id: 5, name: "Economy Bulk Option", price: "$450", rating: 4.3, supplier: "Value Source Ltd", image: categoryItem5, minOrder: "50 units" },
-    { id: 6, name: "Deluxe Professional Package", price: "$1,800", rating: 4.7, supplier: "Premium Partners", image: categoryItem6, minOrder: "8 units" },
+  // Get items for this category or use default
+  const items = categoryData[categoryName || ""] || [
+    { id: 1, name: "Premium Product A", price: "$1,250", rating: 4.8, supplier: "Global Supplies Co.", image: categoryItem1, minOrder: "10 units" },
+    { id: 2, name: "Professional Product B", price: "$890", rating: 4.6, supplier: "TechPro Manufacturing", image: categoryItem2, minOrder: "5 units" },
+    { id: 3, name: "Advanced Product C", price: "$2,100", rating: 4.9, supplier: "Elite Industries", image: categoryItem3, minOrder: "20 units" },
+    { id: 4, name: "Standard Product D", price: "$650", rating: 4.5, supplier: "Reliable Traders", image: categoryItem4, minOrder: "15 units" },
+    { id: 5, name: "Economy Product E", price: "$450", rating: 4.3, supplier: "Value Source Ltd", image: categoryItem5, minOrder: "50 units" },
+    { id: 6, name: "Deluxe Product F", price: "$1,800", rating: 4.7, supplier: "Premium Partners", image: categoryItem6, minOrder: "8 units" },
   ];
 
   return (
