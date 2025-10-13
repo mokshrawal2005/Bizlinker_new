@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { toast } from "@/hooks/use-toast";
 
 // Furniture
 import categoryItem1 from "@/assets/category-item-1.jpg";
@@ -90,6 +91,13 @@ const CategoryItems = () => {
   const { categoryName } = useParams();
   const navigate = useNavigate();
 
+  const handleContactSupplier = (supplierName: string, productName: string) => {
+    toast({
+      title: "Contact Request Sent",
+      description: `Your inquiry for "${productName}" from ${supplierName} has been submitted. They will contact you shortly.`,
+    });
+  };
+
   // Get items for this category or use default
   const items = categoryData[categoryName || ""] || [
     { id: 1, name: "Premium Product A", price: "$1,250", rating: 4.8, supplier: "Global Supplies Co.", image: categoryItem1, minOrder: "10 units" },
@@ -153,7 +161,11 @@ const CategoryItems = () => {
                     Min: {item.minOrder}
                   </div>
                 </div>
-                <Button className="w-full" size="sm">
+                <Button 
+                  className="w-full" 
+                  size="sm"
+                  onClick={() => handleContactSupplier(item.supplier, item.name)}
+                >
                   <ShoppingCart className="w-4 h-4 mr-2" />
                   Contact Supplier
                 </Button>
