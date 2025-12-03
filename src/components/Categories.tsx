@@ -43,7 +43,7 @@ const Categories = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-9 gap-6">
           {categories.map((category) => {
             const Icon = category.icon;
             return (
