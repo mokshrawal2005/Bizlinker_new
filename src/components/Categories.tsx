@@ -1,23 +1,36 @@
 import { Package, Laptop, Shirt, Home, Car, Hammer, Box, Pill, Sofa } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
-const categories = [
-  { name: "Apparel & Accessories", icon: Shirt },
-  { name: "Consumer Electronics", icon: Laptop },
-  { name: "Furniture", icon: Sofa },
-  { name: "Home & Garden", icon: Home },
-  { name: "Medical Supplies", icon: Pill },
-  { name: "Packaging", icon: Box },
-  { name: "Raw Materials", icon: Package },
-  { name: "Tools & Hardware", icon: Hammer },
-  { name: "Vehicle Parts", icon: Car },
-];
-
+const categories = [{
+  name: "Apparel & Accessories",
+  icon: Shirt
+}, {
+  name: "Consumer Electronics",
+  icon: Laptop
+}, {
+  name: "Furniture",
+  icon: Sofa
+}, {
+  name: "Home & Garden",
+  icon: Home
+}, {
+  name: "Medical Supplies",
+  icon: Pill
+}, {
+  name: "Packaging",
+  icon: Box
+}, {
+  name: "Raw Materials",
+  icon: Package
+}, {
+  name: "Tools & Hardware",
+  icon: Hammer
+}, {
+  name: "Vehicle Parts",
+  icon: Car
+}];
 const Categories = () => {
   const navigate = useNavigate();
-
-  return (
-    <section className="py-16 bg-background">
+  return <section className="py-16 bg-background">
       <div className="container px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -33,7 +46,7 @@ const Categories = () => {
               <div className="text-sm text-muted-foreground">products</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent mb-1">5,900</div>
+              <div className="text-4xl font-bold text-accent mb-1">5+</div>
               <div className="text-sm text-muted-foreground">product categories</div>
             </div>
             <div>
@@ -44,27 +57,19 @@ const Categories = () => {
         </div>
 
         <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-9 gap-6">
-          {categories.map((category) => {
-            const Icon = category.icon;
-            return (
-              <button
-                key={category.name}
-                onClick={() => navigate(`/category/${encodeURIComponent(category.name)}`)}
-                className="flex flex-col items-center gap-3 p-4 rounded-full hover:bg-primary/5 transition-all group"
-              >
+          {categories.map(category => {
+          const Icon = category.icon;
+          return <button key={category.name} onClick={() => navigate(`/category/${encodeURIComponent(category.name)}`)} className="flex flex-col items-center gap-3 p-4 rounded-full hover:bg-primary/5 transition-all group">
                 <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10 group-hover:scale-110 transition-all">
                   <Icon className="w-9 h-9 text-primary" />
                 </div>
                 <span className="text-xs text-center text-foreground font-medium leading-tight">
                   {category.name}
                 </span>
-              </button>
-            );
-          })}
+              </button>;
+        })}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Categories;
