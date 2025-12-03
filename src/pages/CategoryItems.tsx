@@ -19,31 +19,37 @@ import electronics1 from "@/assets/electronics-1.jpg";
 import electronics2 from "@/assets/electronics-2.jpg";
 import electronics3 from "@/assets/electronics-3.jpg";
 
-// Machinery
-import machinery1 from "@/assets/machinery-1.jpg";
-import machinery2 from "@/assets/machinery-2.jpg";
-import machinery3 from "@/assets/machinery-3.jpg";
-
 // Home & Garden
 import homeGarden1 from "@/assets/home-garden-1.jpg";
 import homeGarden2 from "@/assets/home-garden-2.jpg";
-
-// Lighting
-import lighting1 from "@/assets/lighting-1.jpg";
-import lighting2 from "@/assets/lighting-2.jpg";
 
 // Tools
 import tools1 from "@/assets/tools-1.jpg";
 import tools2 from "@/assets/tools-2.jpg";
 
+// Apparel
+import apparel1 from "@/assets/apparel-1.jpg";
+
+// Medical
+import medical1 from "@/assets/medical-1.jpg";
+
+// Packaging
+import packaging1 from "@/assets/packaging-1.jpg";
+
+// Raw Materials
+import rawMaterials1 from "@/assets/raw-materials-1.jpg";
+
+// Vehicle Parts
+import vehicleParts1 from "@/assets/vehicle-parts-1.jpg";
+
 const categoryData: Record<string, any[]> = {
-  "Furniture": [
-    { id: 1, name: "Modern Office Desk", price: "$1,250", rating: 4.8, supplier: "Global Furniture Co.", image: categoryItem1, minOrder: "10 units" },
-    { id: 2, name: "Ergonomic Office Chair", price: "$890", rating: 4.6, supplier: "Comfort Seating Ltd", image: categoryItem2, minOrder: "5 units" },
-    { id: 3, name: "Contemporary Bookshelf Unit", price: "$2,100", rating: 4.9, supplier: "Elite Furniture", image: categoryItem3, minOrder: "20 units" },
-    { id: 4, name: "Modern Living Room Sofa", price: "$650", rating: 4.5, supplier: "Reliable Home", image: categoryItem4, minOrder: "15 units" },
-    { id: 5, name: "Dining Table Set", price: "$450", rating: 4.3, supplier: "Value Furniture", image: categoryItem5, minOrder: "50 units" },
-    { id: 6, name: "Storage Cabinet System", price: "$1,800", rating: 4.7, supplier: "Premium Storage", image: categoryItem6, minOrder: "8 units" },
+  "Apparel & Accessories": [
+    { id: 1, name: "Business Blazer Collection", price: "$85", rating: 4.8, supplier: "Fashion Forward Ltd", image: apparel1, minOrder: "50 units" },
+    { id: 2, name: "Leather Handbag Set", price: "$120", rating: 4.7, supplier: "Luxury Bags Co.", image: apparel1, minOrder: "30 units" },
+    { id: 3, name: "Premium Silk Ties", price: "$45", rating: 4.9, supplier: "Executive Style", image: apparel1, minOrder: "100 units" },
+    { id: 4, name: "Designer Sunglasses", price: "$65", rating: 4.6, supplier: "Eyewear Pro", image: apparel1, minOrder: "200 units" },
+    { id: 5, name: "Cotton T-Shirt Bulk", price: "$12", rating: 4.5, supplier: "Apparel Source", image: apparel1, minOrder: "500 units" },
+    { id: 6, name: "Winter Jacket Collection", price: "$150", rating: 4.8, supplier: "Outerwear Global", image: apparel1, minOrder: "25 units" },
   ],
   "Consumer Electronics": [
     { id: 1, name: "Premium Business Laptop", price: "$1,850", rating: 4.9, supplier: "TechSource Global", image: electronics1, minOrder: "10 units" },
@@ -53,13 +59,13 @@ const categoryData: Record<string, any[]> = {
     { id: 5, name: "Smart Watch", price: "$450", rating: 4.5, supplier: "Wearable Tech Ltd", image: electronics2, minOrder: "200 units" },
     { id: 6, name: "Portable Power Bank", price: "$85", rating: 4.4, supplier: "Battery Solutions", image: electronics3, minOrder: "500 units" },
   ],
-  "Industrial Machinery": [
-    { id: 1, name: "CNC Metalworking Machine", price: "$45,000", rating: 4.9, supplier: "Industrial Tech Co.", image: machinery1, minOrder: "1 unit" },
-    { id: 2, name: "Heavy Duty Industrial Pump", price: "$12,500", rating: 4.8, supplier: "Pump Systems Ltd", image: machinery2, minOrder: "5 units" },
-    { id: 3, name: "Automated Conveyor System", price: "$28,000", rating: 4.7, supplier: "Factory Automation", image: machinery3, minOrder: "2 units" },
-    { id: 4, name: "Hydraulic Press Machine", price: "$35,000", rating: 4.6, supplier: "Heavy Equipment", image: machinery1, minOrder: "1 unit" },
-    { id: 5, name: "Industrial Air Compressor", price: "$8,900", rating: 4.5, supplier: "Air Systems Pro", image: machinery2, minOrder: "3 units" },
-    { id: 6, name: "Packaging Machine", price: "$22,000", rating: 4.8, supplier: "Pack Solutions", image: machinery3, minOrder: "2 units" },
+  "Furniture": [
+    { id: 1, name: "Modern Office Desk", price: "$1,250", rating: 4.8, supplier: "Global Furniture Co.", image: categoryItem1, minOrder: "10 units" },
+    { id: 2, name: "Ergonomic Office Chair", price: "$890", rating: 4.6, supplier: "Comfort Seating Ltd", image: categoryItem2, minOrder: "5 units" },
+    { id: 3, name: "Contemporary Bookshelf Unit", price: "$2,100", rating: 4.9, supplier: "Elite Furniture", image: categoryItem3, minOrder: "20 units" },
+    { id: 4, name: "Modern Living Room Sofa", price: "$650", rating: 4.5, supplier: "Reliable Home", image: categoryItem4, minOrder: "15 units" },
+    { id: 5, name: "Dining Table Set", price: "$450", rating: 4.3, supplier: "Value Furniture", image: categoryItem5, minOrder: "50 units" },
+    { id: 6, name: "Storage Cabinet System", price: "$1,800", rating: 4.7, supplier: "Premium Storage", image: categoryItem6, minOrder: "8 units" },
   ],
   "Home & Garden": [
     { id: 1, name: "Professional Garden Tool Set", price: "$180", rating: 4.7, supplier: "Garden Pros Ltd", image: homeGarden1, minOrder: "50 units" },
@@ -69,13 +75,29 @@ const categoryData: Record<string, any[]> = {
     { id: 5, name: "Lawn Mower Electric", price: "$450", rating: 4.5, supplier: "Lawn Care Tech", image: homeGarden1, minOrder: "30 units" },
     { id: 6, name: "Garden Shed Kit", price: "$2,100", rating: 4.7, supplier: "Storage Structures", image: homeGarden2, minOrder: "5 units" },
   ],
-  "Lighting": [
-    { id: 1, name: "LED Bulb Pack (100pcs)", price: "$250", rating: 4.8, supplier: "LED Solutions", image: lighting1, minOrder: "10 packs" },
-    { id: 2, name: "Modern Pendant Light", price: "$180", rating: 4.7, supplier: "Lighting Design Co.", image: lighting2, minOrder: "50 units" },
-    { id: 3, name: "Industrial LED Strips", price: "$120", rating: 4.6, supplier: "Strip Lighting Pro", image: lighting1, minOrder: "100 meters" },
-    { id: 4, name: "Smart Home Lighting Kit", price: "$450", rating: 4.9, supplier: "Smart Light Systems", image: lighting2, minOrder: "25 kits" },
-    { id: 5, name: "Outdoor Security Lights", price: "$320", rating: 4.7, supplier: "Security Lighting", image: lighting1, minOrder: "40 units" },
-    { id: 6, name: "Commercial Ceiling Lights", price: "$890", rating: 4.8, supplier: "Commercial Lighting", image: lighting2, minOrder: "20 units" },
+  "Medical Supplies": [
+    { id: 1, name: "Surgical Mask Box (1000pcs)", price: "$85", rating: 4.9, supplier: "Medical Essentials", image: medical1, minOrder: "100 boxes" },
+    { id: 2, name: "Digital Stethoscope", price: "$250", rating: 4.8, supplier: "Healthcare Devices", image: medical1, minOrder: "20 units" },
+    { id: 3, name: "Disposable Gloves Bulk", price: "$45", rating: 4.7, supplier: "Safety Medical Co.", image: medical1, minOrder: "500 boxes" },
+    { id: 4, name: "Blood Pressure Monitor", price: "$120", rating: 4.6, supplier: "Vital Signs Tech", image: medical1, minOrder: "50 units" },
+    { id: 5, name: "First Aid Kit Professional", price: "$65", rating: 4.8, supplier: "Emergency Supplies", image: medical1, minOrder: "100 kits" },
+    { id: 6, name: "Medical Scrubs Set", price: "$35", rating: 4.5, supplier: "Healthcare Apparel", image: medical1, minOrder: "200 sets" },
+  ],
+  "Packaging": [
+    { id: 1, name: "Corrugated Box Bundle", price: "$120", rating: 4.8, supplier: "Box Solutions Ltd", image: packaging1, minOrder: "500 units" },
+    { id: 2, name: "Bubble Wrap Roll (100m)", price: "$45", rating: 4.7, supplier: "Protective Pack Co.", image: packaging1, minOrder: "50 rolls" },
+    { id: 3, name: "Shipping Tape Industrial", price: "$25", rating: 4.6, supplier: "Tape Masters", image: packaging1, minOrder: "200 rolls" },
+    { id: 4, name: "Custom Printed Boxes", price: "$350", rating: 4.9, supplier: "Brand Packaging", image: packaging1, minOrder: "1000 units" },
+    { id: 5, name: "Packing Peanuts Bulk", price: "$85", rating: 4.5, supplier: "Fill Solutions", image: packaging1, minOrder: "20 bags" },
+    { id: 6, name: "Stretch Wrap Film", price: "$65", rating: 4.7, supplier: "Industrial Wrap Co.", image: packaging1, minOrder: "100 rolls" },
+  ],
+  "Raw Materials": [
+    { id: 1, name: "Steel Sheet Coil", price: "$2,500", rating: 4.9, supplier: "Steel Works Global", image: rawMaterials1, minOrder: "10 tons" },
+    { id: 2, name: "Aluminum Ingots", price: "$1,800", rating: 4.8, supplier: "Metal Source Ltd", image: rawMaterials1, minOrder: "5 tons" },
+    { id: 3, name: "Copper Wire Rod", price: "$3,200", rating: 4.7, supplier: "Conductor Materials", image: rawMaterials1, minOrder: "2 tons" },
+    { id: 4, name: "Plastic Resin Pellets", price: "$950", rating: 4.6, supplier: "Polymer Tech", image: rawMaterials1, minOrder: "50 bags" },
+    { id: 5, name: "Carbon Steel Plate", price: "$1,500", rating: 4.8, supplier: "Industrial Metals", image: rawMaterials1, minOrder: "20 sheets" },
+    { id: 6, name: "Stainless Steel Bar", price: "$2,100", rating: 4.7, supplier: "Premium Alloys", image: rawMaterials1, minOrder: "100 bars" },
   ],
   "Tools & Hardware": [
     { id: 1, name: "Professional Power Drill", price: "$280", rating: 4.9, supplier: "Power Tools Inc.", image: tools1, minOrder: "20 units" },
@@ -84,6 +106,14 @@ const categoryData: Record<string, any[]> = {
     { id: 4, name: "Mechanic's Tool Kit", price: "$890", rating: 4.9, supplier: "Professional Tools", image: tools2, minOrder: "15 kits" },
     { id: 5, name: "Angle Grinder Heavy Duty", price: "$180", rating: 4.6, supplier: "Industrial Tools", image: tools1, minOrder: "40 units" },
     { id: 6, name: "Precision Screwdriver Set", price: "$125", rating: 4.5, supplier: "Precision Tools Ltd", image: tools2, minOrder: "100 sets" },
+  ],
+  "Vehicle Parts": [
+    { id: 1, name: "Brake Pad Set Premium", price: "$85", rating: 4.9, supplier: "Auto Parts Global", image: vehicleParts1, minOrder: "100 sets" },
+    { id: 2, name: "Engine Oil Filter Bulk", price: "$15", rating: 4.7, supplier: "Filter Solutions", image: vehicleParts1, minOrder: "500 units" },
+    { id: 3, name: "Car Battery Heavy Duty", price: "$120", rating: 4.8, supplier: "Power Auto Co.", image: vehicleParts1, minOrder: "50 units" },
+    { id: 4, name: "Spark Plug Set (8pcs)", price: "$45", rating: 4.6, supplier: "Ignition Tech", image: vehicleParts1, minOrder: "200 sets" },
+    { id: 5, name: "Suspension Components", price: "$350", rating: 4.8, supplier: "Ride Systems", image: vehicleParts1, minOrder: "30 sets" },
+    { id: 6, name: "Transmission Fluid (Case)", price: "$95", rating: 4.7, supplier: "Fluid Masters", image: vehicleParts1, minOrder: "100 cases" },
   ],
 };
 
