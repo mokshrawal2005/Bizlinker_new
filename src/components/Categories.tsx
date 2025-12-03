@@ -1,22 +1,15 @@
-import { Package, Laptop, Wrench, Shirt, Factory, Briefcase, Home, Lightbulb, Car, Hammer, Box, Baby, Building, Utensils, Pill, Sofa } from "lucide-react";
+import { Package, Laptop, Shirt, Home, Car, Hammer, Box, Pill, Sofa } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const categories = [
   { name: "Consumer Electronics", icon: Laptop },
-  { name: "Industrial Machinery", icon: Factory },
   { name: "Home & Garden", icon: Home },
   { name: "Apparel & Accessories", icon: Shirt },
-  { name: "Business Services", icon: Briefcase },
-  { name: "Lighting", icon: Lightbulb },
   { name: "Vehicle Parts", icon: Car },
   { name: "Tools & Hardware", icon: Hammer },
   { name: "Packaging", icon: Box },
-  { name: "Mother & Kids", icon: Baby },
-  { name: "Construction", icon: Building },
-  { name: "Food & Beverage", icon: Utensils },
   { name: "Medical Supplies", icon: Pill },
   { name: "Furniture", icon: Sofa },
-  { name: "Electrical Equipment", icon: Wrench },
   { name: "Raw Materials", icon: Package },
 ];
 
