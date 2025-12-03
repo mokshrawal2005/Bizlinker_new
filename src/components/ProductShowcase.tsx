@@ -1,14 +1,16 @@
 import { Card } from "@/components/ui/card";
 import { Star, ArrowRight } from "lucide-react";
-import industrialEquipment from "@/assets/industrial-equipment.jpg";
-import electronicComponents from "@/assets/electronic-components.jpg";
-import safetySupplies from "@/assets/safety-supplies.jpg";
-import fragranceDiffuser from "@/assets/fragrance-diffuser.jpg";
-import concreteMixer from "@/assets/concrete-mixer.jpg";
-import kitchenSink from "@/assets/kitchen-sink.jpg";
-import laptop from "@/assets/laptop.jpg";
-import washingMachine from "@/assets/washing-machine.jpg";
-import powerTools from "@/assets/power-tools.jpg";
+import electronics1 from "@/assets/electronics-1.jpg";
+import electronics2 from "@/assets/electronics-2.jpg";
+import furniture1 from "@/assets/furniture-1.jpg";
+import homeGarden1 from "@/assets/home-garden-1.jpg";
+import homeGarden2 from "@/assets/home-garden-2.jpg";
+import tools1 from "@/assets/tools-1.jpg";
+import apparel1 from "@/assets/apparel-1.jpg";
+import medical1 from "@/assets/medical-1.jpg";
+import packaging1 from "@/assets/packaging-1.jpg";
+import rawMaterials1 from "@/assets/raw-materials-1.jpg";
+import vehicleParts1 from "@/assets/vehicle-parts-1.jpg";
 
 const ProductShowcase = () => {
   const sections = [
@@ -16,27 +18,27 @@ const ProductShowcase = () => {
       title: "Top Ranking",
       subtitle: "Hot selling",
       products: [
-        { image: industrialEquipment, rating: 4.4, name: "Industrial Equipment" },
-        { image: electronicComponents, rating: 4.6, name: "Electronic Components" },
-        { image: safetySupplies, rating: 4.8, name: "Safety Supplies" },
+        { image: electronics1, rating: 4.8, name: "Consumer Electronics" },
+        { image: furniture1, rating: 4.6, name: "Office Furniture" },
+        { image: tools1, rating: 4.7, name: "Tools & Hardware" },
       ]
     },
     {
       title: "New Arrivals",
       subtitle: "125,000+ products added today",
       products: [
-        { image: fragranceDiffuser, name: "Fragrance Diffusers" },
-        { image: concreteMixer, name: "Concrete Mixer" },
-        { image: kitchenSink, name: "Kitchen Sink Set" },
+        { image: apparel1, name: "Apparel & Accessories" },
+        { image: homeGarden1, name: "Home & Garden" },
+        { image: medical1, name: "Medical Supplies" },
       ]
     },
     {
       title: "Top Deals",
       subtitle: "180-day lowest price",
       products: [
-        { image: laptop, name: "Laptop Computers" },
-        { image: washingMachine, name: "Washing Machines" },
-        { image: powerTools, name: "Power Tools" },
+        { image: vehicleParts1, name: "Vehicle Parts" },
+        { image: packaging1, name: "Packaging Solutions" },
+        { image: rawMaterials1, name: "Raw Materials" },
       ]
     }
   ];
