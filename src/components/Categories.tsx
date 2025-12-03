@@ -2,15 +2,15 @@ import { Package, Laptop, Shirt, Home, Car, Hammer, Box, Pill, Sofa } from "luci
 import { useNavigate } from "react-router-dom";
 
 const categories = [
-  { name: "Consumer Electronics", icon: Laptop },
-  { name: "Home & Garden", icon: Home },
   { name: "Apparel & Accessories", icon: Shirt },
-  { name: "Vehicle Parts", icon: Car },
-  { name: "Tools & Hardware", icon: Hammer },
-  { name: "Packaging", icon: Box },
-  { name: "Medical Supplies", icon: Pill },
+  { name: "Consumer Electronics", icon: Laptop },
   { name: "Furniture", icon: Sofa },
+  { name: "Home & Garden", icon: Home },
+  { name: "Medical Supplies", icon: Pill },
+  { name: "Packaging", icon: Box },
   { name: "Raw Materials", icon: Package },
+  { name: "Tools & Hardware", icon: Hammer },
+  { name: "Vehicle Parts", icon: Car },
 ];
 
 const Categories = () => {
