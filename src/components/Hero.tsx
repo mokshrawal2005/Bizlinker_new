@@ -13,16 +13,14 @@ const Hero = () => {
       <div className="container relative z-10 px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-5xl mx-auto animate-fade-in">
           {/* Main Heading */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight text-white text-center">
-            The Leading B2B eCommerce Platform
-            <br />
-            <span className="text-white/90">for Global Trade</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight text-white text-center">The Leading B2B 
+eCommerce Platform 
+for Trade<br />
+            <span className="text-white/90">for Trade</span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-lg sm:text-xl text-white/90 mb-10 text-center max-w-3xl mx-auto">
-            Connect with verified suppliers, manufacturers, and wholesalers worldwide
-          </p>
+          <p className="text-lg sm:text-xl text-white/90 mb-10 text-center max-w-3xl mx-auto">Connect with verified suppliers, manufacturers, and wholesalers </p>
 
           {/* Search Bar */}
           <div className="max-w-4xl mx-auto mb-8">

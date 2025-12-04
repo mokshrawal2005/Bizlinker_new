@@ -49,10 +49,7 @@ const Categories = () => {
               <div className="text-4xl font-bold text-accent mb-1">5+</div>
               <div className="text-sm text-muted-foreground">product categories</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-accent mb-1">200+</div>
-              <div className="text-sm text-muted-foreground">countries and regions</div>
-            </div>
+            
           </div>
         </div>
 
