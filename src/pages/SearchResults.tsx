@@ -56,21 +56,57 @@ const categories = [
   "Vehicle Parts"
 ];
 
+// Category synonyms/alternate names mapping
+const categorySynonyms: Record<string, string[]> = {
+  "Apparel & Accessories": ["clothing", "clothes", "fashion", "garments", "wear", "dress", "shirts", "pants", "suits", "uniforms", "textiles"],
+  "Consumer Electronics": ["electronics", "gadgets", "devices", "tech", "technology", "phones", "laptops", "computers", "tablets", "tv", "television", "audio", "speakers"],
+  "Furniture": ["office furniture", "home furniture", "chairs", "desks", "tables", "sofas", "beds", "cabinets", "shelves", "wardrobes"],
+  "Home & Garden": ["garden", "home", "outdoor", "plants", "lawn", "patio", "decor", "home decor", "kitchen", "bathroom", "lighting"],
+  "Medical Supplies": ["medical", "healthcare", "health", "hospital", "clinic", "pharmaceutical", "medicines", "surgical", "first aid", "safety equipment"],
+  "Packaging": ["boxes", "cartons", "wrapping", "containers", "shipping", "packing materials", "bubble wrap", "tape", "labels"],
+  "Raw Materials": ["materials", "steel", "aluminum", "metal", "plastic", "rubber", "wood", "lumber", "chemicals", "textiles", "fabric"],
+  "Tools & Hardware": ["tools", "hardware", "equipment", "drills", "saws", "hammers", "screwdrivers", "wrenches", "power tools", "hand tools", "fasteners", "screws", "nails"],
+  "Vehicle Parts": ["car parts", "bike parts", "truck parts", "auto parts", "automobile", "automotive", "motor", "engine", "tires", "wheels", "brakes", "batteries", "spare parts", "motorcycle parts"]
+};
+
+// Function to check if query matches category or its synonyms
+const matchesCategoryOrSynonyms = (category: string, query: string): boolean => {
+  const categoryLower = category.toLowerCase();
+  if (categoryLower.includes(query)) return true;
+  
+  const synonyms = categorySynonyms[category] || [];
+  return synonyms.some(synonym => synonym.toLowerCase().includes(query) || query.includes(synonym.toLowerCase()));
+};
+
+// Function to get matching category from query (for products)
+const getCategoryFromQuery = (query: string): string | null => {
+  for (const [category, synonyms] of Object.entries(categorySynonyms)) {
+    if (category.toLowerCase().includes(query)) return category;
+    if (synonyms.some(synonym => synonym.toLowerCase().includes(query) || query.includes(synonym.toLowerCase()))) {
+      return category;
+    }
+  }
+  return null;
+};
+
 const SearchResults = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const query = searchParams.get("q")?.toLowerCase() || "";
+
+  const matchedCategory = getCategoryFromQuery(query);
 
   // Search through products and categories
   const matchingProducts = allProducts.filter(
     product =>
       product.name.toLowerCase().includes(query) ||
       product.category.toLowerCase().includes(query) ||
-      product.supplier.toLowerCase().includes(query)
+      product.supplier.toLowerCase().includes(query) ||
+      (matchedCategory && product.category === matchedCategory)
   );
 
   const matchingCategories = categories.filter(category =>
-    category.toLowerCase().includes(query)
+    matchesCategoryOrSynonyms(category, query)
   );
 
   const handleContactSupplier = (supplierName: string) => {
