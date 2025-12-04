@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Star, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import electronics1 from "@/assets/electronics-1.jpg";
 import electronics2 from "@/assets/electronics-2.jpg";
 import furniture1 from "@/assets/furniture-1.jpg";
@@ -13,19 +14,23 @@ import rawMaterials1 from "@/assets/raw-materials-1.jpg";
 import vehicleParts1 from "@/assets/vehicle-parts-1.jpg";
 
 const ProductShowcase = () => {
+  const navigate = useNavigate();
+  
   const sections = [
     {
       title: "Top Ranking",
       subtitle: "Hot selling",
+      linkCategory: "Consumer Electronics",
       products: [
         { image: electronics1, rating: 4.8, name: "Consumer Electronics" },
-        { image: furniture1, rating: 4.6, name: "Office Furniture" },
+        { image: furniture1, rating: 4.6, name: "Furniture" },
         { image: tools1, rating: 4.7, name: "Tools & Hardware" },
       ]
     },
     {
       title: "New Arrivals",
       subtitle: "125,000+ products added today",
+      linkCategory: "Apparel & Accessories",
       products: [
         { image: apparel1, name: "Apparel & Accessories" },
         { image: homeGarden1, name: "Home & Garden" },
@@ -35,13 +40,18 @@ const ProductShowcase = () => {
     {
       title: "Top Deals",
       subtitle: "180-day lowest price",
+      linkCategory: "Vehicle Parts",
       products: [
         { image: vehicleParts1, name: "Vehicle Parts" },
-        { image: packaging1, name: "Packaging Solutions" },
+        { image: packaging1, name: "Packaging" },
         { image: rawMaterials1, name: "Raw Materials" },
       ]
     }
   ];
+
+  const handleViewMore = (category: string) => {
+    navigate(`/category/${encodeURIComponent(category)}`);
+  };
 
   return (
     <section className="py-16 bg-muted/30">
@@ -54,7 +64,10 @@ const ProductShowcase = () => {
                   <h3 className="text-2xl font-bold text-foreground">{section.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{section.subtitle}</p>
                 </div>
-                <button className="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                <button 
+                  onClick={() => handleViewMore(section.linkCategory)}
+                  className="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1"
+                >
                   View more <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
