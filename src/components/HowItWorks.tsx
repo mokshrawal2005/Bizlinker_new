@@ -35,7 +35,7 @@ const HowItWorks = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-20 animate-fade-in">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            How <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">BizLinker</span> Works
+            How <span className="text-primary">BizLinker</span> Works
           </h2>
           <p className="text-lg text-muted-foreground">
             Get started in minutes and streamline your B2B operations with our simple 4-step process.
@@ -46,7 +46,7 @@ const HowItWorks = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
             {/* Connection Lines (hidden on mobile) */}
-            <div className="hidden lg:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-primary opacity-20" />
+            <div className="hidden lg:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-primary opacity-30" />
             
             {steps.map((step, index) => (
               <div 
@@ -57,19 +57,19 @@ const HowItWorks = () => {
                 {/* Step Card */}
                 <div className="relative z-10 text-center group">
                   {/* Number Badge */}
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-lg shadow-elevated">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-accent flex items-center justify-center text-accent-foreground font-bold text-lg shadow-accent">
                     {step.number}
                   </div>
 
                   {/* Icon */}
                   <div className="mt-12 mb-6 flex justify-center">
-                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <step.icon className="w-10 h-10 text-primary" />
+                    <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                      <step.icon className="w-10 h-10 text-primary group-hover:text-primary-foreground transition-colors" />
                     </div>
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-foreground">{step.title}</h3>
                   <p className="text-muted-foreground">{step.description}</p>
                 </div>
 
@@ -85,7 +85,8 @@ const HowItWorks = () => {
           <div className="text-center mt-16">
             <Button 
               size="lg" 
-              className="bg-gradient-accent hover:opacity-90 transition-all text-lg px-8 py-6 shadow-elevated"
+              variant="accent"
+              className="text-lg px-8 py-6"
             >
               Start Your Journey
               <ArrowRight className="ml-2" />

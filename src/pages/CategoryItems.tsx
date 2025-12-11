@@ -162,8 +162,8 @@ const CategoryItems = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item) => (
-            <Card key={item.id} className="overflow-hidden hover:shadow-card transition-all cursor-pointer group">
-              <div className="aspect-square bg-muted relative overflow-hidden">
+            <Card key={item.id} className="overflow-hidden hover:shadow-elevated transition-all cursor-pointer group bg-card">
+              <div className="aspect-square bg-secondary relative overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.name}
@@ -176,7 +176,7 @@ const CategoryItems = () => {
                 </h3>
                 <div className="flex items-center gap-2 mb-3">
                   <div className="flex items-center gap-1">
-                    <Star className="w-4 h-4 fill-primary text-primary" />
+                    <Star className="w-4 h-4 fill-accent text-accent" />
                     <span className="text-sm font-medium">{item.rating}</span>
                   </div>
                   <span className="text-sm text-muted-foreground">

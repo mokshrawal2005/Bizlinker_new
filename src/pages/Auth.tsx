@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,21 +63,21 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-dark via-dark/95 to-primary/20 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <a href="/" className="inline-flex items-center gap-3 group mb-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-card">
-              <Briefcase className="w-7 h-7 text-white" />
+            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-card">
+              <Briefcase className="w-7 h-7 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold text-primary">BizLinker</span>
+            <span className="text-2xl font-bold text-accent">BizLinker</span>
           </a>
-          <p className="text-muted-foreground mt-2">Your B2B Marketplace</p>
+          <p className="text-primary-foreground/70 mt-2">Your B2B Marketplace</p>
         </div>
 
-        <Card className="shadow-elevated border-border/50">
+        <Card className="shadow-elevated border-border bg-card">
           <CardHeader>
-            <CardTitle>Welcome</CardTitle>
+            <CardTitle className="text-foreground">Welcome</CardTitle>
             <CardDescription>Sign in to your account or create a new one</CardDescription>
           </CardHeader>
           <CardContent>
@@ -113,7 +113,8 @@ const Auth = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-primary hover:opacity-90"
+                    className="w-full"
+                    variant="accent"
                     disabled={isLoading}
                   >
                     {isLoading ? "Signing in..." : "Sign In"}
@@ -158,7 +159,8 @@ const Auth = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-primary hover:opacity-90"
+                    className="w-full"
+                    variant="accent"
                     disabled={isLoading}
                   >
                     {isLoading ? "Creating account..." : "Sign Up"}

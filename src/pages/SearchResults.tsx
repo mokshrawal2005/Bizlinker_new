@@ -148,7 +148,7 @@ const SearchResults = () => {
 
         {!hasResults ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-6">
+            <div className="w-24 h-24 bg-secondary rounded-full flex items-center justify-center mb-6">
               <Search className="w-12 h-12 text-muted-foreground" />
             </div>
             <h2 className="text-2xl font-semibold text-foreground mb-2">No Results Found</h2>
@@ -156,7 +156,7 @@ const SearchResults = () => {
               We couldn't find any products or categories matching "{searchParams.get("q")}". 
               Try searching with different keywords or browse our categories.
             </p>
-            <Button onClick={() => navigate("/")} className="bg-primary hover:bg-primary/90">
+            <Button onClick={() => navigate("/")} variant="accent">
               Browse All Categories
             </Button>
           </div>
@@ -171,7 +171,7 @@ const SearchResults = () => {
                     <button
                       key={category}
                       onClick={() => handleCategoryClick(category)}
-                      className="px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-sm font-medium transition-colors"
+                      className="px-4 py-2 bg-primary/10 hover:bg-primary hover:text-primary-foreground text-primary rounded-full text-sm font-medium transition-colors"
                     >
                       {category}
                     </button>
@@ -186,7 +186,7 @@ const SearchResults = () => {
                 <h2 className="text-xl font-semibold text-foreground mb-4">Products</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {matchingProducts.map((item) => (
-                    <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300 bg-card">
+                    <Card key={item.id} className="overflow-hidden hover:shadow-elevated transition-shadow duration-300 bg-card">
                       <div className="aspect-square overflow-hidden">
                         <img
                           src={item.image}
@@ -196,7 +196,7 @@ const SearchResults = () => {
                       </div>
                       <div className="p-4">
                         <div className="flex items-center gap-1 mb-2">
-                          <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          <Star className="w-4 h-4 fill-accent text-accent" />
                           <span className="text-sm font-medium text-foreground">{item.rating}</span>
                         </div>
                         <h3 className="font-semibold text-foreground mb-1 line-clamp-2">{item.name}</h3>
@@ -208,7 +208,7 @@ const SearchResults = () => {
                         </div>
                         <Button
                           onClick={() => handleContactSupplier(item.supplier)}
-                          className="w-full bg-primary hover:bg-primary/90"
+                          className="w-full"
                           size="sm"
                         >
                           <ShoppingCart className="w-4 h-4 mr-2" />
