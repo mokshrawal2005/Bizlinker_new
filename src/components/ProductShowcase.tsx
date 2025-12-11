@@ -2,10 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Star, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import electronics1 from "@/assets/electronics-1.jpg";
-import electronics2 from "@/assets/electronics-2.jpg";
 import furniture1 from "@/assets/furniture-1.jpg";
 import homeGarden1 from "@/assets/home-garden-1.jpg";
-import homeGarden2 from "@/assets/home-garden-2.jpg";
 import tools1 from "@/assets/tools-1.jpg";
 import apparel1 from "@/assets/apparel-1.jpg";
 import medical1 from "@/assets/medical-1.jpg";
@@ -54,7 +52,7 @@ const ProductShowcase = () => {
   };
 
   return (
-    <section className="py-16 bg-muted/30">
+    <section className="py-16 bg-secondary/30">
       <div className="container px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {sections.map((section, idx) => (
@@ -76,10 +74,10 @@ const ProductShowcase = () => {
                 {section.products.map((product, productIdx) => (
                   <Card 
                     key={productIdx}
-                    className="overflow-hidden hover:shadow-card transition-all cursor-pointer group"
+                    className="overflow-hidden hover:shadow-card transition-all cursor-pointer group bg-card"
                   >
                     <div className="flex gap-4 p-4">
-                      <div className="w-24 h-24 bg-muted rounded-lg flex-shrink-0 overflow-hidden">
+                      <div className="w-24 h-24 bg-secondary rounded-lg flex-shrink-0 overflow-hidden">
                         <img 
                           src={product.image} 
                           alt={product.name}
@@ -89,8 +87,8 @@ const ProductShowcase = () => {
                       <div className="flex-1 flex flex-col justify-center">
                         {product.rating && (
                           <div className="flex items-center gap-1 mb-2">
-                            <div className="px-2 py-1 bg-primary/10 rounded text-sm font-semibold text-primary flex items-center gap-1">
-                              <Star className="w-3 h-3 fill-current" />
+                            <div className="px-2 py-1 bg-accent/20 rounded text-sm font-semibold text-accent-foreground flex items-center gap-1">
+                              <Star className="w-3 h-3 fill-accent text-accent" />
                               {product.rating}
                             </div>
                           </div>

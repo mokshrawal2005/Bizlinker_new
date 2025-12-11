@@ -60,15 +60,32 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Direct color tokens for special use cases
+        dark: {
+          DEFAULT: "hsl(193 81% 8%)",
+          light: "hsl(193 81% 12%)",
+        },
+        teal: {
+          DEFAULT: "hsl(187 78% 39%)",
+          light: "hsl(187 78% 50%)",
+          dark: "hsl(187 78% 30%)",
+        },
+        gold: {
+          DEFAULT: "hsl(47 100% 76%)",
+          light: "hsl(47 100% 85%)",
+          dark: "hsl(47 100% 65%)",
+        },
       },
       backgroundImage: {
         'gradient-primary': 'var(--gradient-primary)',
         'gradient-accent': 'var(--gradient-accent)',
         'gradient-hero': 'var(--gradient-hero)',
+        'gradient-dark': 'var(--gradient-dark)',
       },
       boxShadow: {
         'card': 'var(--shadow-card)',
         'elevated': 'var(--shadow-elevated)',
+        'accent': 'var(--shadow-accent)',
       },
       transitionTimingFunction: {
         'smooth': 'var(--transition-smooth)',
