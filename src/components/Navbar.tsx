@@ -1,11 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X, Briefcase } from "lucide-react";
+import { Menu, X, Briefcase, ShoppingCart, LogOut, User } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useCart } from "@/hooks/useCart";
+import { Badge } from "@/components/ui/badge";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const { user, loading, signOut } = useAuth();
+  const { cartCount } = useCart();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/");
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
@@ -39,12 +49,44 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" className="font-medium" onClick={() => navigate("/auth")}>
-              Sign In
-            </Button>
-            <Button variant="accent" onClick={() => navigate("/auth")}>
-              Get Started
-            </Button>
+            {loading ? (
+              <div className="w-8 h-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
+            ) : user ? (
+              <>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="relative"
+                  onClick={() => navigate("/dashboard")}
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                  {cartCount > 0 && (
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-accent text-accent-foreground">
+                      {cartCount}
+                    </Badge>
+                  )}
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  onClick={() => navigate("/dashboard")}
+                >
+                  <User className="w-5 h-5" />
+                </Button>
+                <Button variant="ghost" size="icon" onClick={handleSignOut}>
+                  <LogOut className="w-5 h-5" />
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" className="font-medium" onClick={() => navigate("/auth")}>
+                  Sign In
+                </Button>
+                <Button variant="accent" onClick={() => navigate("/auth")}>
+                  Get Started
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -89,8 +131,34 @@ const Navbar = () => {
                 Contact
               </a>
               <div className="flex flex-col gap-2 px-4 pt-4 border-t border-border">
-                <Button variant="ghost" className="w-full" onClick={() => navigate("/auth")}>Sign In</Button>
-                <Button variant="accent" className="w-full" onClick={() => navigate("/auth")}>Get Started</Button>
+                {user ? (
+                  <>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full justify-start gap-2" 
+                      onClick={() => { navigate("/dashboard"); setIsOpen(false); }}
+                    >
+                      <ShoppingCart className="w-5 h-5" />
+                      Dashboard
+                      {cartCount > 0 && (
+                        <Badge className="ml-auto bg-accent text-accent-foreground">{cartCount}</Badge>
+                      )}
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full justify-start gap-2" 
+                      onClick={() => { handleSignOut(); setIsOpen(false); }}
+                    >
+                      <LogOut className="w-5 h-5" />
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="ghost" className="w-full" onClick={() => navigate("/auth")}>Sign In</Button>
+                    <Button variant="accent" className="w-full" onClick={() => navigate("/auth")}>Get Started</Button>
+                  </>
+                )}
               </div>
             </div>
           </div>
