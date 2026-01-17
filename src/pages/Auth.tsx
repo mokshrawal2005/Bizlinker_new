@@ -257,58 +257,6 @@ const Auth = () => {
                     />
                   </div>
                   
-                  <div className="space-y-3">
-                    <Label>Account Type</Label>
-                    <RadioGroup
-                      value={selectedRole}
-                      onValueChange={(value) => setSelectedRole(value as AppRole)}
-                      className="grid grid-cols-3 gap-3"
-                    >
-                      <div>
-                        <RadioGroupItem
-                          value="customer"
-                          id="customer"
-                          className="peer sr-only"
-                        />
-                        <Label
-                          htmlFor="customer"
-                          className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-3 hover:bg-accent/10 hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 cursor-pointer transition-all"
-                        >
-                          <User className="mb-1 h-5 w-5" />
-                          <span className="text-xs font-medium">Customer</span>
-                        </Label>
-                      </div>
-                      <div>
-                        <RadioGroupItem
-                          value="vendor"
-                          id="vendor"
-                          className="peer sr-only"
-                        />
-                        <Label
-                          htmlFor="vendor"
-                          className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-3 hover:bg-accent/10 hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 cursor-pointer transition-all"
-                        >
-                          <Store className="mb-1 h-5 w-5" />
-                          <span className="text-xs font-medium">Vendor</span>
-                        </Label>
-                      </div>
-                      <div>
-                        <RadioGroupItem
-                          value="admin"
-                          id="admin"
-                          className="peer sr-only"
-                        />
-                        <Label
-                          htmlFor="admin"
-                          className="flex flex-col items-center justify-center rounded-lg border-2 border-muted bg-popover p-3 hover:bg-accent/10 hover:text-accent-foreground peer-data-[state=checked]:border-accent peer-data-[state=checked]:bg-accent/10 cursor-pointer transition-all"
-                        >
-                          <Crown className="mb-1 h-5 w-5" />
-                          <span className="text-xs font-medium">Admin</span>
-                        </Label>
-                      </div>
-                    </RadioGroup>
-                  </div>
-
                   <Button
                     type="submit"
                     className="w-full"
