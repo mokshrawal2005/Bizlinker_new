@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X, Briefcase, ShoppingCart, LogOut, User } from "lucide-react";
+import { Menu, X, Briefcase, ShoppingCart, LogOut, User, Crown } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
-  const { user, loading, signOut } = useAuth();
+  const { user, role, loading, signOut } = useAuth();
   const { cartCount } = useCart();
 
   const handleSignOut = async () => {
@@ -53,6 +53,17 @@ const Navbar = () => {
               <div className="w-8 h-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
             ) : user ? (
               <>
+                {role === "admin" && (
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="gap-2"
+                    onClick={() => navigate("/admin")}
+                  >
+                    <Crown className="w-4 h-4 text-accent" />
+                    Admin
+                  </Button>
+                )}
                 <Button 
                   variant="ghost" 
                   size="icon" 
@@ -133,6 +144,16 @@ const Navbar = () => {
               <div className="flex flex-col gap-2 px-4 pt-4 border-t border-border">
                 {user ? (
                   <>
+                    {role === "admin" && (
+                      <Button 
+                        variant="outline" 
+                        className="w-full justify-start gap-2" 
+                        onClick={() => { navigate("/admin"); setIsOpen(false); }}
+                      >
+                        <Crown className="w-5 h-5 text-accent" />
+                        Admin Panel
+                      </Button>
+                    )}
                     <Button 
                       variant="ghost" 
                       className="w-full justify-start gap-2" 
