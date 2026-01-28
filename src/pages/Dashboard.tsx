@@ -22,6 +22,7 @@ import {
   Store,
   Home
 } from "lucide-react";
+import UserProfileHeader from "@/components/UserProfileHeader";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -131,10 +132,8 @@ const Dashboard = () => {
 
       {/* Main Content */}
       <main className="container px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
-          <p className="text-muted-foreground mt-1">Manage your cart and orders</p>
-        </div>
+        {/* User Profile Header */}
+        <UserProfileHeader />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card className="bg-card border-border">

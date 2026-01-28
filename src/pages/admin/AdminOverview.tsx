@@ -3,7 +3,6 @@ import { useAdminData } from "@/hooks/useAdminData";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Users, Package, DollarSign, TrendingUp } from "lucide-react";
-import UserProfileHeader from "@/components/UserProfileHeader";
 
 const AdminOverview = () => {
   const { users, orders, analytics, loading } = useAdminData();
@@ -33,9 +32,6 @@ const AdminOverview = () => {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* User Profile Header */}
-          <UserProfileHeader />
-
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <Card className="bg-card border-border">
