@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X, Briefcase, ShoppingCart, LogOut, User, Crown } from "lucide-react";
+import { Menu, X, Briefcase, ShoppingCart, LogOut, Crown } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { Badge } from "@/components/ui/badge";
+import UserProfileDropdown from "@/components/UserProfileDropdown";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,13 +78,7 @@ const Navbar = () => {
                     </Badge>
                   )}
                 </Button>
-                <Button 
-                  variant="ghost" 
-                  size="icon"
-                  onClick={() => navigate("/dashboard")}
-                >
-                  <User className="w-5 h-5" />
-                </Button>
+                <UserProfileDropdown />
                 <Button variant="ghost" size="icon" onClick={handleSignOut}>
                   <LogOut className="w-5 h-5" />
                 </Button>
