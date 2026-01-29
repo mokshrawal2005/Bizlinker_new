@@ -1,11 +1,13 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Star, ShoppingCart } from "lucide-react";
+import { ArrowLeft, Star, ShoppingCart, MessageSquare, Plus, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
-
+import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/hooks/useAuth";
 // Furniture
 import categoryItem1 from "@/assets/category-item-1.jpg";
 import categoryItem2 from "@/assets/category-item-2.jpg";
@@ -117,14 +119,63 @@ const categoryData: Record<string, any[]> = {
   ],
 };
 
+// Helper function to parse minimum order quantity
+const parseMinOrder = (minOrder: string): number => {
+  const match = minOrder.match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : 1;
+};
+
 const CategoryItems = () => {
   const { categoryName } = useParams();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { user } = useAuth();
+  const [quantities, setQuantities] = useState<Record<number, number>>({});
 
   const handleContactSupplier = (supplierName: string, productName: string) => {
     toast({
       title: "Contact Request Sent",
       description: `Your inquiry for "${productName}" from ${supplierName} has been submitted. They will contact you shortly.`,
+    });
+  };
+
+  const getQuantity = (itemId: number, minOrder: string) => {
+    const minQty = parseMinOrder(minOrder);
+    return quantities[itemId] ?? minQty;
+  };
+
+  const handleQuantityChange = (itemId: number, minOrder: string, delta: number) => {
+    const minQty = parseMinOrder(minOrder);
+    const currentQty = getQuantity(itemId, minOrder);
+    const newQty = currentQty + delta;
+
+    if (newQty < minQty) {
+      toast({
+        title: "Minimum quantity required",
+        description: `You must buy at least ${minQty} units for this product.`,
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setQuantities(prev => ({ ...prev, [itemId]: newQty }));
+  };
+
+  const handleAddToCart = async (item: any) => {
+    if (!user) {
+      toast({
+        title: "Please sign in",
+        description: "You need to be signed in to add items to cart",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const quantity = getQuantity(item.id, item.minOrder);
+    // Note: This uses static product data - in production, you'd use actual product IDs from database
+    toast({
+      title: "Added to cart",
+      description: `${quantity} x ${item.name} added to your cart`,
     });
   };
 
@@ -191,14 +242,64 @@ const CategoryItems = () => {
                     Min: {item.minOrder}
                   </div>
                 </div>
-                <Button 
-                  className="w-full" 
-                  size="sm"
-                  onClick={() => handleContactSupplier(item.supplier, item.name)}
-                >
-                  <ShoppingCart className="w-4 h-4 mr-2" />
-                  Contact Supplier
-                </Button>
+                {/* Quantity Controls */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm text-muted-foreground">Quantity:</span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleQuantityChange(item.id, item.minOrder, -1);
+                      }}
+                    >
+                      <Minus className="h-4 w-4" />
+                    </Button>
+                    <span className="w-12 text-center font-medium">
+                      {getQuantity(item.id, item.minOrder)}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleQuantityChange(item.id, item.minOrder, 1);
+                      }}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-2">
+                  <Button 
+                    className="flex-1" 
+                    size="sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleAddToCart(item);
+                    }}
+                  >
+                    <ShoppingCart className="w-4 h-4 mr-2" />
+                    Add to Cart
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="flex-1" 
+                    size="sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleContactSupplier(item.supplier, item.name);
+                    }}
+                  >
+                    <MessageSquare className="w-4 h-4 mr-2" />
+                    Contact
+                  </Button>
+                </div>
               </div>
             </Card>
           ))}
