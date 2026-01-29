@@ -3,7 +3,7 @@ import { Menu, X, Briefcase, ShoppingCart, LogOut, Crown } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useCart } from "@/hooks/useCart";
+import { useDemoCart } from "@/contexts/DemoCartContext";
 import { Badge } from "@/components/ui/badge";
 import UserProfileDropdown from "@/components/UserProfileDropdown";
 
@@ -11,7 +11,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const { user, role, loading, signOut } = useAuth();
-  const { cartCount } = useCart();
+  const { cartCount } = useDemoCart();
 
   const handleSignOut = async () => {
     await signOut();

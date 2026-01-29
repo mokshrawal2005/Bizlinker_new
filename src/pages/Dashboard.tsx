@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { useCart } from "@/hooks/useCart";
 import { useOrders } from "@/hooks/useOrders";
+import { useDemoCart } from "@/contexts/DemoCartContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,11 +23,12 @@ import {
   Home
 } from "lucide-react";
 import UserProfileHeader from "@/components/UserProfileHeader";
+import { toast } from "@/hooks/use-toast";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const { user, role, loading: authLoading, signOut } = useAuth();
-  const { cartItems, loading: cartLoading, updateQuantity, removeFromCart, cartTotal, cartCount } = useCart();
+  const { items: cartItems, updateQuantity, removeItem, clearCart, cartTotal, cartCount } = useDemoCart();
   const { orders, loading: ordersLoading, createOrder } = useOrders();
   const [shippingAddress, setShippingAddress] = useState("");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -45,10 +46,28 @@ const Dashboard = () => {
 
   const handleCheckout = async () => {
     if (!shippingAddress.trim()) {
+      toast({
+        title: "Address required",
+        description: "Please enter a shipping address",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (cartItems.length === 0) {
+      toast({
+        title: "Cart is empty",
+        description: "Add items to your cart before checking out",
+        variant: "destructive",
+      });
       return;
     }
     setIsCheckingOut(true);
-    await createOrder(shippingAddress);
+    // For demo, just show success and clear cart
+    toast({
+      title: "Order placed!",
+      description: `Your order of $${cartTotal.toFixed(2)} has been submitted.`,
+    });
+    clearCart();
     setShippingAddress("");
     setIsCheckingOut(false);
   };
@@ -188,13 +207,7 @@ const Dashboard = () => {
           <TabsContent value="cart">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-4">
-                {cartLoading ? (
-                  <Card className="bg-card border-border">
-                    <CardContent className="p-6 flex justify-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary"></div>
-                    </CardContent>
-                  </Card>
-                ) : cartItems.length === 0 ? (
+                {cartItems.length === 0 ? (
                   <Card className="bg-card border-border">
                     <CardContent className="p-12 text-center">
                       <ShoppingCart className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
@@ -211,10 +224,10 @@ const Dashboard = () => {
                       <CardContent className="p-4">
                         <div className="flex items-center gap-4">
                           <div className="w-20 h-20 rounded-lg bg-secondary flex items-center justify-center overflow-hidden">
-                            {item.product?.image_url ? (
+                            {item.image ? (
                               <img 
-                                src={item.product.image_url} 
-                                alt={item.product.name}
+                                src={item.image} 
+                                alt={item.name}
                                 className="w-full h-full object-cover"
                               />
                             ) : (
@@ -222,8 +235,13 @@ const Dashboard = () => {
                             )}
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-semibold text-foreground">{item.product?.name || "Unknown Product"}</h4>
-                            <p className="text-primary font-medium">${item.product?.price?.toFixed(2) || "0.00"}</p>
+                            <h4 className="font-semibold text-foreground">{item.name}</h4>
+                            <p className="text-primary font-medium">${item.price.toFixed(2)}</p>
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                              <span>{item.supplier}</span>
+                              <span>•</span>
+                              <span>Min: {item.minOrder} units</span>
+                            </div>
                           </div>
                           <div className="flex items-center gap-2">
                             <Button 
@@ -242,11 +260,16 @@ const Dashboard = () => {
                               <Plus className="w-4 h-4" />
                             </Button>
                           </div>
+                          <div className="text-right">
+                            <p className="font-semibold text-foreground">
+                              ${(item.price * item.quantity).toFixed(2)}
+                            </p>
+                          </div>
                           <Button 
                             variant="ghost" 
                             size="icon"
                             className="text-destructive hover:text-destructive"
-                            onClick={() => removeFromCart(item.id)}
+                            onClick={() => removeItem(item.id)}
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
