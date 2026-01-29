@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
-import { useCart } from "@/hooks/useCart";
+import { useDemoCart } from "@/contexts/DemoCartContext";
 import { useAuth } from "@/hooks/useAuth";
 // Furniture
 import categoryItem1 from "@/assets/category-item-1.jpg";
@@ -125,10 +125,15 @@ const parseMinOrder = (minOrder: string): number => {
   return match ? parseInt(match[1], 10) : 1;
 };
 
+// Helper to parse price string to number
+const parsePrice = (price: string): number => {
+  return parseFloat(price.replace(/[^0-9.]/g, "")) || 0;
+};
+
 const CategoryItems = () => {
   const { categoryName } = useParams();
   const navigate = useNavigate();
-  const { addToCart } = useCart();
+  const { addItem } = useDemoCart();
   const { user } = useAuth();
   const [quantities, setQuantities] = useState<Record<number, number>>({});
 
@@ -161,21 +166,28 @@ const CategoryItems = () => {
     setQuantities(prev => ({ ...prev, [itemId]: newQty }));
   };
 
-  const handleAddToCart = async (item: any) => {
+  const handleAddToCart = (item: any) => {
     if (!user) {
       toast({
         title: "Please sign in",
         description: "You need to be signed in to add items to cart",
         variant: "destructive",
       });
+      navigate("/auth");
       return;
     }
 
     const quantity = getQuantity(item.id, item.minOrder);
-    // Note: This uses static product data - in production, you'd use actual product IDs from database
-    toast({
-      title: "Added to cart",
-      description: `${quantity} x ${item.name} added to your cart`,
+    const minQty = parseMinOrder(item.minOrder);
+    
+    addItem({
+      name: item.name,
+      price: parsePrice(item.price),
+      quantity,
+      minOrder: minQty,
+      supplier: item.supplier,
+      image: item.image,
+      category: categoryName || "General",
     });
   };
 
