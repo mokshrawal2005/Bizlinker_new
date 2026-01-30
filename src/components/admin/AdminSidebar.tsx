@@ -12,7 +12,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Package, BarChart3, Briefcase, Home, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Package, BarChart3, Briefcase, Home, LogOut, MessageSquare } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
@@ -20,6 +20,7 @@ const menuItems = [
   { title: "Overview", url: "/admin", icon: LayoutDashboard },
   { title: "Users", url: "/admin/users", icon: Users },
   { title: "Orders", url: "/admin/orders", icon: Package },
+  { title: "Inquiries", url: "/admin/inquiries", icon: MessageSquare },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
 ];
 

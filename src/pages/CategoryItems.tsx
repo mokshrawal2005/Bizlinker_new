@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
 import { useDemoCart } from "@/contexts/DemoCartContext";
 import { useAuth } from "@/hooks/useAuth";
+import { useVendorInquiries } from "@/hooks/useVendorInquiries";
 // Furniture
 import categoryItem1 from "@/assets/category-item-1.jpg";
 import categoryItem2 from "@/assets/category-item-2.jpg";
@@ -135,13 +136,21 @@ const CategoryItems = () => {
   const navigate = useNavigate();
   const { addItem } = useDemoCart();
   const { user } = useAuth();
+  const { createInquiry } = useVendorInquiries();
   const [quantities, setQuantities] = useState<Record<number, number>>({});
 
-  const handleContactSupplier = (supplierName: string, productName: string) => {
-    toast({
-      title: "Contact Request Sent",
-      description: `Your inquiry for "${productName}" from ${supplierName} has been submitted. They will contact you shortly.`,
-    });
+  const handleContactSupplier = async (supplierName: string, productName: string) => {
+    if (!user) {
+      toast({
+        title: "Please sign in",
+        description: "You need to be signed in to contact suppliers",
+        variant: "destructive",
+      });
+      navigate("/auth");
+      return;
+    }
+    
+    await createInquiry(supplierName, productName, categoryName);
   };
 
   const getQuantity = (itemId: number, minOrder: string) => {

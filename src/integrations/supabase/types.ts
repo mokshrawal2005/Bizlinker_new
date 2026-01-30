@@ -235,6 +235,42 @@ export type Database = {
         }
         Relationships: []
       }
+      vendor_inquiries: {
+        Row: {
+          created_at: string
+          customer_id: string
+          id: string
+          message: string | null
+          product_category: string | null
+          product_name: string
+          status: string
+          updated_at: string
+          vendor_name: string
+        }
+        Insert: {
+          created_at?: string
+          customer_id: string
+          id?: string
+          message?: string | null
+          product_category?: string | null
+          product_name: string
+          status?: string
+          updated_at?: string
+          vendor_name: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          id?: string
+          message?: string | null
+          product_category?: string | null
+          product_name?: string
+          status?: string
+          updated_at?: string
+          vendor_name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
