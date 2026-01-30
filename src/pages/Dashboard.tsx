@@ -221,7 +221,7 @@ const Dashboard = () => {
         </div>
 
         <Tabs defaultValue="cart" className="w-full">
-          <TabsList className={`grid w-full mb-6 ${role === "vendor" ? "grid-cols-3" : "grid-cols-2"}`}>
+          <TabsList className="grid w-full mb-6 grid-cols-3">
             <TabsTrigger value="cart" className="flex items-center gap-2">
               <ShoppingCart className="w-4 h-4" />
               Cart ({cartCount})
@@ -230,12 +230,10 @@ const Dashboard = () => {
               <Package className="w-4 h-4" />
               Orders ({orders.length})
             </TabsTrigger>
-            {role === "vendor" && (
-              <TabsTrigger value="inquiries" className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4" />
-                Inquiries ({inquiries.length})
-              </TabsTrigger>
-            )}
+            <TabsTrigger value="inquiries" className="flex items-center gap-2">
+              <MessageSquare className="w-4 h-4" />
+              Inquiries ({inquiries.length})
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="cart">
@@ -430,86 +428,94 @@ const Dashboard = () => {
             )}
           </TabsContent>
 
-          {role === "vendor" && (
-            <TabsContent value="inquiries">
-              {/* Vendor Inquiry Stats */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <Card className="bg-card border-border">
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <MessageSquare className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-foreground">{inquiries.length}</p>
-                      <p className="text-sm text-muted-foreground">Total Inquiries</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-card border-border">
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center">
-                      <Clock className="w-6 h-6 text-yellow-500" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-yellow-600">{pendingInquiries}</p>
-                      <p className="text-sm text-muted-foreground">Pending</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-card border-border">
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center">
-                      <CheckCircle className="w-6 h-6 text-green-500" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-green-600">{inquiries.length - pendingInquiries}</p>
-                      <p className="text-sm text-muted-foreground">Responded/Closed</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+          <TabsContent value="inquiries">
+            {/* Inquiry Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <Card className="bg-card border-border">
+                <CardContent className="flex items-center gap-4 p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <MessageSquare className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-foreground">{inquiries.length}</p>
+                    <p className="text-sm text-muted-foreground">Total Inquiries</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-card border-border">
+                <CardContent className="flex items-center gap-4 p-6">
+                  <div className="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center">
+                    <Clock className="w-6 h-6 text-yellow-500" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-yellow-600">{pendingInquiries}</p>
+                    <p className="text-sm text-muted-foreground">Pending</p>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-card border-border">
+                <CardContent className="flex items-center gap-4 p-6">
+                  <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center">
+                    <CheckCircle className="w-6 h-6 text-green-500" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-green-600">{inquiries.length - pendingInquiries}</p>
+                    <p className="text-sm text-muted-foreground">Responded/Closed</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
-              {inquiriesLoading ? (
-                <Card className="bg-card border-border">
-                  <CardContent className="p-6 flex justify-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary"></div>
-                  </CardContent>
-                </Card>
-              ) : inquiries.length === 0 ? (
-                <Card className="bg-card border-border">
-                  <CardContent className="p-12 text-center">
-                    <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold text-foreground mb-2">No inquiries yet</h3>
-                    <p className="text-muted-foreground">Customer inquiries will appear here</p>
-                  </CardContent>
-                </Card>
-              ) : (
-                <div className="space-y-4">
-                  {inquiries.map((inquiry) => (
-                    <Card key={inquiry.id} className="bg-card border-border">
-                      <CardHeader>
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <CardTitle className="text-lg">{inquiry.product_name}</CardTitle>
-                            <CardDescription>
-                              {format(new Date(inquiry.created_at), "MMM dd, yyyy 'at' h:mm a")}
-                            </CardDescription>
-                          </div>
-                          {getStatusBadge(inquiry.status)}
+            {inquiriesLoading ? (
+              <Card className="bg-card border-border">
+                <CardContent className="p-6 flex justify-center">
+                  <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary"></div>
+                </CardContent>
+              </Card>
+            ) : inquiries.length === 0 ? (
+              <Card className="bg-card border-border">
+                <CardContent className="p-12 text-center">
+                  <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-foreground mb-2">No inquiries yet</h3>
+                  <p className="text-muted-foreground">
+                    {role === "vendor" 
+                      ? "Customer inquiries will appear here" 
+                      : "Your supplier inquiries will appear here"}
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-4">
+                {inquiries.map((inquiry) => (
+                  <Card key={inquiry.id} className="bg-card border-border">
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <CardTitle className="text-lg">{inquiry.product_name}</CardTitle>
+                          <CardDescription>
+                            {format(new Date(inquiry.created_at), "MMM dd, yyyy 'at' h:mm a")}
+                          </CardDescription>
                         </div>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          <div className="flex items-center gap-4 text-sm">
-                            <span className="text-muted-foreground">Category:</span>
-                            <span className="font-medium">{inquiry.product_category || "N/A"}</span>
+                        {getStatusBadge(inquiry.status)}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-4 text-sm">
+                          <span className="text-muted-foreground">Vendor:</span>
+                          <span className="font-medium">{inquiry.vendor_name}</span>
+                        </div>
+                        <div className="flex items-center gap-4 text-sm">
+                          <span className="text-muted-foreground">Category:</span>
+                          <span className="font-medium">{inquiry.product_category || "N/A"}</span>
+                        </div>
+                        {inquiry.message && (
+                          <div className="text-sm">
+                            <span className="text-muted-foreground">Message:</span>
+                            <p className="mt-1 text-foreground">{inquiry.message}</p>
                           </div>
-                          {inquiry.message && (
-                            <div className="text-sm">
-                              <span className="text-muted-foreground">Message:</span>
-                              <p className="mt-1 text-foreground">{inquiry.message}</p>
-                            </div>
-                          )}
+                        )}
+                        {role === "vendor" && (
                           <div className="flex items-center justify-between pt-4 border-t border-border">
                             <span className="text-sm text-muted-foreground">Update Status:</span>
                             <Select
@@ -526,14 +532,14 @@ const Dashboard = () => {
                               </SelectContent>
                             </Select>
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-          )}
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
         </Tabs>
       </main>
     </div>
